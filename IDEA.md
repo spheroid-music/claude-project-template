@@ -1,34 +1,41 @@
 # Idea
 
 <!-- Phase 0 of the playbook. Rough is fine: this is a worksheet, not a spec.
-     Fill each {{FILL}} and delete the hints. Then run /playbook:blindspots. -->
+     Fill each {{FILL}}; write ? where you don't know yet (the interview starts there).
+     Then run /playbook:blindspots. -->
 
-## In one sentence
+## The idea in one sentence
+{{FILL: what it is, for whom, doing what}}
 
-{{FILL: what it is and who it's for}}
+## Why I want it
+{{FILL: the problem, what I do today instead, why now}}
 
-## The problem
+## Who I am here
+- Experience with this kind of project: {{FILL: beginner / some / expert}}
+- What I know well that's relevant: {{FILL}}
+- What I don't know: {{FILL}}
 
-{{FILL: what's annoying or missing today, and what you do about it now}}
+## Who uses it and when
+{{FILL: me only / friends / public; which device; in what situation}}
 
-## A good day with it
-
-{{FILL: walk through one real use, step by step}}
+## What done looks like
+{{FILL: 3–7 things I could try, e.g. "I open it on my phone and X happens within Y"}}
 
 ## Must have / nice to have / not doing
-
 - Must: {{FILL}}
-- Nice: {{FILL}}
+- Nice (later): {{FILL}}
 - Not doing: {{FILL}}
 
 ## Constraints
+- Platform or stack: {{FILL: or "Claude's call"}}
+- Performance: {{FILL: latency, offline, battery}}
+- Budget, hosting, accounts: {{FILL}}
+- Must never touch or do: {{FILL}}
 
-{{FILL: platforms, devices, budget, deadlines, things you already use that it must work with}}
+## Taste and references
+- Looks and feels like: {{FILL}}
+- Definitely not like: {{FILL}}
+- Code or projects to borrow from: {{FILL}}
 
-## Taste
-
-{{FILL: things you love or hate in similar tools; how it should feel}}
-
-## Open questions
-
-{{FILL: anything you're unsure of; the blind spot pass will add more}}
+## Open questions and gut-feel risks
+{{FILL}}
