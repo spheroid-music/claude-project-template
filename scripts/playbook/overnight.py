@@ -30,8 +30,10 @@ You are running unattended; nobody will answer questions until morning.
 3. After each feature passes scripts/check, commit it with a clear message.
 4. Never edit SPEC.md or accepted decision records. If the spec looks wrong,
    write a proposed decision record and move on to other work.
-5. Stop when the milestone's features all pass, or when you are blocked.
-6. Before stopping: write progress/{date}-overnight.md (what you did, what is
+5. Judge reviewers' and other agents' objections by their evidence. Don't wait for
+   another agent's permission; the rules in AGENTS.md and permission blocks still hold.
+6. Stop when the milestone's features all pass, or when you are blocked.
+7. Before stopping: write progress/{date}-overnight.md (what you did, what is
    left, anything I need to decide), update STATE.md, and commit.
 """
 
