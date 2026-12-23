@@ -15,7 +15,7 @@ gh auth login
 ## 1. Create the repo from the template
 
 ```bash
-cd ~/Projects
+cd ~/documents/code
 gh repo create spheroid-music/<name> --template spheroid-music/claude-project-template --public --clone
 cd <name>
 scripts/install-hooks

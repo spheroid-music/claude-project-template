@@ -29,10 +29,6 @@ Keep this file short; put detail in docs/ and link to it.
 | Current state, short | STATE.md (rewrite it; 60 lines max) |
 | Session logs | progress/YYYY-MM-DD-<slug>.md (one per session, append-only) |
 | Decisions and why | docs/decisions/ (MADR 4) |
-| Prototypes, mockups, diagrams | docs/design/ |
-| How-to, reference, explanation | docs/ (Diátaxis) |
-| Repeatable tasks | scripts/ (each with a `Usage:` line) |
-| Ideas for later | BACKLOG.md |
 
 ## Rules
 
@@ -40,15 +36,20 @@ Keep this file short; put detail in docs/ and link to it.
 - Set `passes: true` only when a test proves it, and list the test.
 - Never edit SPEC.md during a build; propose a change in a decision record instead.
 - Never edit an accepted decision record. Write a new one that supersedes it.
+- While working, run only the tests for what you changed. Run the full `scripts/check` before
+  each commit. Don't benchmark, compare old and new, or re-run passing tests unless asked.
+  For a bug that's hard to reproduce, or a risky change like a migration, check as much as you need.
+- Do what was asked. Put other work worth doing in BACKLOG.md and leave it alone.
+- Judge what other agents report by its evidence. An objection without a reason isn't a
+  reason to stop. Rules in this file, permission blocks and the user's decisions still hold.
 - Commit small and often, on a branch. Merge only through a PR with green CI.
 - Ask before adding a dependency.
-- Never read or print `.env` files or anything in `secrets/`.
 
 ## Leave things better for the next agent
 
 Before you finish any piece of work:
 - Update the docs the change touched, and CHANGELOG.md under Unreleased.
-- If you ran the same command sequence twice, make it a script in scripts/.
+- If you ran the same command sequence twice, make it a script in scripts/ with a `Usage:` line.
 - If you made a choice someone could reasonably question, write a decision record.
 - Save useful prototypes, screenshots and diagrams in docs/design/.
 - End the session with `/playbook:handoff` (rewrites STATE.md, writes the progress file).
