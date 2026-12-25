@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 from .helpers import ProjectCase
 
@@ -58,12 +59,20 @@ class Decisions(ProjectCase):
         super().setUp()
         self.no_project_commands()
 
-    def test_stale_index_fails_then_fix_repairs(self):  # AC-3
-        r = self.run_script("new-adr", "Store data in SQLite")
+    def new_adr(self, title, *args):
+        """Create a record and return its number, whatever the project is up to."""
+        r = self.run_script("new-adr", title, *args)
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertIn("0002-store-data-in-sqlite.md", r.stdout)
+        return Path(r.stdout.splitlines()[0]).name[:4]
+
+    def test_numbers_continue_from_the_last_record(self):
+        first = int(self.new_adr("Store data in SQLite"))
+        self.assertEqual(int(self.new_adr("Sync over HTTP")), first + 1)
+
+    def test_stale_index_fails_then_fix_repairs(self):  # AC-3
+        num = self.new_adr("Store data in SQLite")
         readme = self.root / "docs/decisions/README.md"
-        readme.write_text(readme.read_text().replace("0002", "0009"))
+        readme.write_text(readme.read_text().replace(num, "9999"))
         self.assertEqual(self.run_script("check").returncode, 1)
         self.assertEqual(self.run_script("check", "--fix").returncode, 0)
         self.assertEqual(self.run_script("check").returncode, 0)
@@ -73,7 +82,9 @@ class Decisions(ProjectCase):
         original = rec.read_text()
         rec.write_text(original.replace("Ad-hoc prompting", "Vibes"))
         self.assertEqual(self.run_script("check").returncode, 1)
-        rec.write_text(original.replace("status: accepted", "status: superseded by 0002"))
-        self.run_script("new-adr", "Replace the playbook", "--supersedes", "0001")
+        rec.write_text(original)
+        num = self.new_adr("Replace the playbook", "--supersedes", "0001")
+        rec.write_text(original.replace("status: accepted", f"status: superseded by {num}"))
+        self.assertEqual(self.run_script("check", "--fix").returncode, 0)  # the index lists statuses
         r = self.run_script("check")
         self.assertEqual(r.returncode, 0, r.stdout)
